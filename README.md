@@ -1,59 +1,73 @@
-# ProjetoFordEnter
+# Projeto Ford Enter (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+Aplicação Angular do programa Ford `<Enter>`: portal da Ford com autenticação local (login e cadastro), página inicial e dashboard, em estágio inicial de desenvolvimento.
 
-## Development server
+> **Contexto:** Ford `<Enter>`
 
-To start a local development server, run:
+## Sobre
 
-```bash
-ng serve
-```
+O projeto é um portal da Ford em Angular 19 com rotas de autenticação, home e dashboard organizadas sob um layout com menu. A autenticação é local, sem back-end: os usuários ficam salvos no `localStorage` do navegador e o acesso às páginas internas acontece após o login. A página inicial apresenta o "Sistema de dados FORD" e o dashboard ainda é um placeholder, sem conteúdo implementado.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Funcionalidades
 
-## Code scaffolding
+- Login e cadastro de usuários (validação de e-mail, senha com no mínimo 6 caracteres e opção "Lembrar-me")
+- Página inicial ("Sistema de dados FORD — Seja bem vindo(a)!")
+- Dashboard (placeholder)
+- Menu e layout de navegação
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Tecnologias
 
-```bash
-ng generate component component-name
-```
+- Angular 19.2 e TypeScript 5.7
+- RxJS e Angular Router
+- Angular Forms (formulários reativos)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Pré-requisitos
 
-```bash
-ng generate --help
-```
+- Node.js 20+ e npm
 
-## Building
-
-To build the project run:
+## Como rodar
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+O comando `npm start` roda `ng serve`. Por padrão, o Angular CLI serve a aplicação em `http://localhost:4200`.
 
-## Running unit tests
+Rotas da aplicação:
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```text
+/auth        # login e cadastro (rota inicial)
+/home        # página inicial
+/dashboard   # dashboard (placeholder)
 ```
 
-## Running end-to-end tests
+## Estrutura
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```
+src/
+├── index.html              # título "Ford", favicon da Ford
+├── main.ts
+├── styles.css
+└── app/
+    ├── app.routes.ts       # auth, home e dashboard sob o layout
+    ├── app.component.ts
+    └── components/
+        ├── auth/           # login e cadastro (localStorage)
+        ├── home/
+        ├── dashboard/      # placeholder
+        ├── layout/
+        └── menu/
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Aprendizados / Contexto acadêmico
 
-## Additional Resources
+- Angular com componentes standalone e lazy loading de rotas
+- Formulários reativos com validação
+- Gerenciamento de sessão no navegador (`localStorage`/`sessionStorage`)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Autor
+
+**Erick Rocha Luciano Nascimento** — Análise e Desenvolvimento de Sistemas (IFBA)
+- GitHub: https://github.com/ErickRochaNascimento
+- LinkedIn: https://www.linkedin.com/in/erickrochanascimento
